@@ -1,0 +1,40 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #4f46e5;
+  --border: #cbd5e1;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+.container { width: min(1140px, 92%); margin-inline: auto; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding-block: 1.1rem; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+h1 { margin: 0; font-size: 1.45rem; }
+.subtitle { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.timing-pill { background: #e0e7ff; color: #3730a3; padding: 0.35rem 0.75rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+
+.main-content { padding-block: 1.75rem; display: grid; gap: 1.25rem; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.metric-card, .controls, .item-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; }
+.label { display: block; color: var(--muted); font-size: 0.85rem; }
+.metric-card strong { font-size: 1.55rem; color: var(--primary); }
+
+.controls { display: grid; grid-template-columns: 2fr 1fr auto; gap: 1rem; align-items: end; }
+.control-group { display: flex; flex-direction: column; gap: 0.35rem; }
+label { font-size: 0.85rem; font-weight: 600; }
+input, select { padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
+.btn-reset { padding: 0.62rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: #f1f5f9; font-weight: 600; cursor: pointer; }
+
+.results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.item-card h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.item-meta { margin: 0.15rem 0; color: var(--muted); font-size: 0.88rem; }
+.price { font-weight: 800; color: var(--primary); margin-top: 0.4rem; }
+.error-banner { background: #fee2e2; color: #991b1b; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 600; margin: 0; }
+
+@media (max-width: 768px) {
+  .controls { grid-template-columns: 1fr; }
+}

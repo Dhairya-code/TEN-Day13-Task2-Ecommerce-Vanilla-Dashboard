@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCart — Real-Time 5,000-SKU Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>NovaCart Inventory Dashboard</h1>
+        <p class="subtitle">Zero-library real-time filtering across 5,000 product records</p>
+      </div>
+      <span id="timing-pill" class="timing-pill" aria-live="polite">Filter: 0.00 ms</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="summary-grid" aria-label="Inventory Metrics">
+      <article class="metric-card"><span class="label">Total Matched</span><strong id="metric-matched">0</strong></article>
+      <article class="metric-card"><span class="label">In Stock</span><strong id="metric-instock">0</strong></article>
+      <article class="metric-card"><span class="label">Avg Price</span><strong id="metric-avg">$0.00</strong></article>
+    </section>
+
+    <section class="controls" aria-label="Filter Products">
+      <div class="control-group">
+        <label for="search-input">Search SKU or Name</label>
+        <input id="search-input" type="search" placeholder="e.g. SKU-1042 or Nova Item #99" />
+      </div>
+      <div class="control-group">
+        <label for="cat-filter">Category</label>
+        <select id="cat-filter">
+          <option value="All">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Apparel">Apparel</option>
+          <option value="Home">Home</option>
+          <option value="Fitness">Fitness</option>
+          <option value="Audio">Audio</option>
+        </select>
+      </div>
+      <button id="reset-btn" type="button" class="btn-reset">Reset</button>
+    </section>
+
+    <p id="error-banner" class="error-banner" role="alert" hidden></p>
+    <section id="results-grid" class="results-grid" aria-label="Filtered Products"></section>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

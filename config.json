@@ -1,0 +1,7 @@
+{
+  "storeName": "NovaCart Analytics",
+  "port": 3014,
+  "totalRecords": 5000,
+  "maxVisible": 40,
+  "maxQueryLength": 100
+}
